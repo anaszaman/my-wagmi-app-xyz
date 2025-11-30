@@ -1,4 +1,5 @@
-import { http, createConfig } from "wagmi";
+import { getDefaultConfig } from "connectkit";
+import { createConfig } from "wagmi";
 import { defineChain } from "viem";
 
 export const monad = defineChain({
@@ -28,9 +29,13 @@ export const monad = defineChain({
   },
 });
 
-export const config = createConfig({
-  chains: [monad],
-  transports: {
-    [monad.id]: http(),
-  },
-});
+export const config = createConfig(
+  getDefaultConfig({
+    chains: [monad],
+    walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "",
+    appName: "AethonSwap",
+    appDescription: "AethonSwap dApp",
+    appUrl: "https://aethonswap.com",
+    appIcon: "/favicon.ico",
+  })
+);
